@@ -33,10 +33,23 @@ def get_weather(city: str, days: int = 3) -> dict:
         timeout=10,
     ).json()
 
+    daily = forecast["daily"]
+    forecast_by_day = []
+
+    for i in range(len(daily["time"])):
+        forecast_by_day.append(
+            {
+                "date": daily["time"][i],
+                "max_temp_c": daily["temperature_2m_max"][i],
+                "min_temp_c": daily["temperature_2m_min"][i],
+                "rain_chance_percent": daily["precipitation_probability_max"][i],
+            }
+        )
+
     return {
         "city": place["name"],
         "country": place.get("country"),
-        "daily": forecast["daily"],
+        "forecast": forecast_by_day,
     }
 
 

@@ -4,7 +4,10 @@ from tools import get_weather
 
 def run_agent(request: str) -> str:
     messages = [
-        {"role": "system", "content": "You are a travel planner. Check the weather before planning, and plan around it. Label all prices as estimates."},
+        {
+            "role": "system",
+            "content": "You are a travel planner. Check the weather before planning. Start each day with its rain chance and temperatures from the forecast. If the rain chance is over 50%, plan indoor activities. Label all prices as estimates.",
+        },
         {"role": "user", "content": request},
     ]
 
@@ -30,7 +33,11 @@ def run_agent(request: str) -> str:
                 result = {"error": str(error)}
 
             messages.append(
-                {"role": "tool", "tool_name": call.function.name, "content": str(result)}
+                {
+                    "role": "tool",
+                    "tool_name": call.function.name,
+                    "content": str(result),
+                }
             )
 
     return "Sorry, I couldn't finish the plan."
